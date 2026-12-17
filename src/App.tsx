@@ -14,6 +14,7 @@ import {
 import { PROJECTS, type Project } from './projects';
 import { SmartImage } from './components/SmartImage';
 import { ImageLightbox } from './components/ImageLightbox';
+import { CorporatePage } from './components/CorporatePage';
 import {
   TRANSLATIONS,
   PROJECT_DESCRIPTIONS,
@@ -375,6 +376,11 @@ function getInitialLanguage(): Language {
 
 export default function App() {
   const [language, setLanguage] = useState<Language>(getInitialLanguage);
+  const [activePage, setActivePage] = useState<'home' | 'corporate'>(() =>
+    typeof window !== 'undefined' && window.location.hash === '#corporate'
+      ? 'corporate'
+      : 'home'
+  );
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [selectedVideo, setSelectedVideo] = useState<VideoReel | null>(null);
@@ -426,8 +432,14 @@ export default function App() {
 
   useEffect(() => {
     const handleHash = () => {
-      if (window.location.hash === '#videos') {
+      if (window.location.hash === '#corporate') {
+        setActivePage('corporate');
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      } else if (window.location.hash === '#videos') {
+        setActivePage('home');
         setActiveCategory('Videos');
+      } else if (window.location.hash === '' || window.location.hash === '#') {
+        setActivePage('home');
       }
     };
     handleHash();
@@ -504,32 +516,67 @@ export default function App() {
     }
   };
 
-  const scrollToWork = (category?: string) => {
+  const openCorporatePage = () => {
+    setSelectedProject(null);
+    setSelectedVideo(null);
+    setLightboxIndex(null);
+    setActivePage('corporate');
+    if (window.location.hash !== '#corporate') {
+      window.history.pushState(null, '', '#corporate');
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const navigateHome = (targetId?: string, category?: string) => {
     if (category) {
       setActiveCategory(category);
-    } else if (activeCategory === 'Videos') {
+    } else if (targetId === 'work' && activeCategory === 'Videos') {
       setActiveCategory('Todos');
     }
-    const el = document.getElementById('work');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
+    const wasCorporate = activePage === 'corporate';
+    if (wasCorporate) {
+      setActivePage('home');
+      window.history.pushState(null, '', targetId ? `#${targetId}` : window.location.pathname + window.location.search);
     }
+    const scrollTarget = () => {
+      if (!targetId) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      const el = document.getElementById(targetId);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth' });
+      }
+    };
+    if (wasCorporate) {
+      window.setTimeout(scrollTarget, 40);
+    } else {
+      scrollTarget();
+    }
+  };
+
+  const scrollToWork = (category?: string) => {
+    navigateHome('work', category);
   };
 
   return (
     <div className="min-h-screen bg-[#f8f8f7] text-[#0e0e0e] font-sans selection:bg-[#0e0e0e] selection:text-[#f8f8f7]">
       {/* Minimalist Top Bar — Strict 3-Zone Contract */}
       <header className="fixed top-0 left-0 right-0 z-40 h-16 bg-[#f8f8f7]/90 backdrop-blur-md border-b border-black/[0.06]">
-        <div className="max-w-[1400px] mx-auto h-full px-6 md:px-10 flex items-center justify-between gap-6">
+        <div className="max-w-[1400px] mx-auto h-full px-6 md:px-10 flex items-center justify-between gap-8">
           {/* Zone 1: Brand Wordmark */}
           <a
             href="#"
+            onClick={(e) => {
+              e.preventDefault();
+              navigateHome();
+            }}
             className="font-display text-sm font-semibold tracking-[-0.015em] text-[#0e0e0e] whitespace-nowrap shrink-0"
           >
             Edward Muñoz
           </a>
 
-          {/* Zone 2: Clean Center Navigation */}
+          {/* Zone 2: Clean Center Navigation (5 links) */}
           <nav
             aria-label="Primary navigation"
             className="hidden md:flex items-center gap-8"
@@ -540,9 +587,27 @@ export default function App() {
                 e.preventDefault();
                 scrollToWork('Todos');
               }}
-              className="text-sm text-neutral-600 hover:text-[#0e0e0e] transition-colors whitespace-nowrap shrink-0"
+              className={`text-sm transition-colors whitespace-nowrap shrink-0 ${
+                activePage === 'home' && activeCategory !== 'Videos'
+                  ? 'text-[#0e0e0e] font-medium'
+                  : 'text-neutral-600 hover:text-[#0e0e0e]'
+              }`}
             >
               {t.nav.work}
+            </a>
+            <a
+              href="#corporate"
+              onClick={(e) => {
+                e.preventDefault();
+                openCorporatePage();
+              }}
+              className={`text-sm transition-colors whitespace-nowrap shrink-0 ${
+                activePage === 'corporate'
+                  ? 'text-[#0e0e0e] font-medium underline underline-offset-8 decoration-[#0e0e0e]'
+                  : 'text-neutral-600 hover:text-[#0e0e0e]'
+              }`}
+            >
+              {t.nav.corporate}
             </a>
             <a
               href="#work"
@@ -550,12 +615,20 @@ export default function App() {
                 e.preventDefault();
                 scrollToWork('Videos');
               }}
-              className="text-sm text-neutral-600 hover:text-[#0e0e0e] transition-colors whitespace-nowrap shrink-0"
+              className={`text-sm transition-colors whitespace-nowrap shrink-0 ${
+                activePage === 'home' && activeCategory === 'Videos'
+                  ? 'text-[#0e0e0e] font-medium'
+                  : 'text-neutral-600 hover:text-[#0e0e0e]'
+              }`}
             >
               {t.nav.reels}
             </a>
             <a
               href="#about"
+              onClick={(e) => {
+                e.preventDefault();
+                navigateHome('about');
+              }}
               className="text-sm text-neutral-600 hover:text-[#0e0e0e] transition-colors whitespace-nowrap shrink-0"
             >
               {t.nav.about}
@@ -626,6 +699,21 @@ export default function App() {
                 {t.nav.work}
               </a>
               <a
+                href="#corporate"
+                onClick={(e) => {
+                  e.preventDefault();
+                  setIsMenuOpen(false);
+                  openCorporatePage();
+                }}
+                className={`transition-colors ${
+                  activePage === 'corporate'
+                    ? 'text-white underline underline-offset-8'
+                    : 'hover:text-neutral-400'
+                }`}
+              >
+                {t.nav.corporate}
+              </a>
+              <a
                 href="#work"
                 onClick={(e) => {
                   e.preventDefault();
@@ -638,7 +726,11 @@ export default function App() {
               </a>
               <a
                 href="#about"
-                onClick={() => setIsMenuOpen(false)}
+                onClick={(e) => {
+                  e.preventDefault();
+                  setIsMenuOpen(false);
+                  navigateHome('about');
+                }}
                 className="hover:text-neutral-400 transition-colors"
               >
                 {t.nav.about}
@@ -695,8 +787,16 @@ export default function App() {
         )}
       </AnimatePresence>
 
-      {/* Hero Section — Minimalist Split-Screen Gallery Monograph */}
-      <section className="max-w-[1400px] mx-auto px-6 md:px-10 pt-24 pb-16 md:pt-28 md:pb-24">
+      {activePage === 'corporate' ? (
+        <CorporatePage
+          language={language}
+          onLanguageChange={handleLanguageChange}
+          onBackHome={() => navigateHome()}
+        />
+      ) : (
+        <>
+          {/* Hero Section — Minimalist Split-Screen Gallery Monograph */}
+          <section className="max-w-[1400px] mx-auto px-6 md:px-10 pt-24 pb-16 md:pt-28 md:pb-24">
         {/* Quiet top editorial line + typographic EN / ES switch */}
         <div className="flex items-center justify-between gap-4 pb-8 mb-10 border-b border-black/[0.08] text-xs font-mono text-neutral-500">
           <span>
@@ -1169,9 +1269,16 @@ export default function App() {
           </div>
         </div>
       </section>
+        </>
+      )}
 
       {/* Contact & Minimalist Footer */}
-      <footer id="contact" className="bg-[#f8f8f7] text-[#0e0e0e]">
+      <footer
+        id="contact"
+        className={`bg-[#f8f8f7] text-[#0e0e0e] ${
+          activePage === 'corporate' ? 'border-t border-black/[0.08]' : ''
+        }`}
+      >
         <div className="max-w-[1400px] mx-auto px-6 md:px-10 py-24 md:py-32">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-12 items-end">
             <div className="md:col-span-8">

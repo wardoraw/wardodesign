@@ -126,6 +126,7 @@ export const TRANSLATIONS = {
     },
     nav: {
       work: "Work",
+      corporate: "Corporate",
       reels: "Reels",
       about: "About",
       contact: "Contact",
@@ -248,6 +249,79 @@ export const TRANSLATIONS = {
     },
     smartImage: {
       unavailable: "Image unavailable"
+    },
+    corporate: {
+      backToPortfolio: "Back to portfolio",
+      kicker: "Corporate Portfolio · Sales Collateral & Performance Ads",
+      headlineLead: "Corporate documents,",
+      headlineAccent: "sales systems & product ads.",
+      subtitle: "A curated archive of commercial collateral, print brochures, full-length product webpages, and multi-format digital performance campaigns crafted for HONOR and LJ Corporate Solutions.",
+      driveLink: "Source archive",
+      tabs: {
+        all: "Complete archive",
+        docs: "01. Corporate & Sales Documents",
+        ads: "02. Product Ads"
+      },
+      metrics: [
+        { value: "06", label: "Documents & webpages" },
+        { value: "20", label: "Static ad pieces" },
+        { value: "06", label: "15s motion capsules" },
+        { value: "3 Formats", label: "1:1 · 9:16 · 16:9" }
+      ],
+      part1: {
+        chapter: "Part 01",
+        title: "Corporate & Sales Documents",
+        subtitle: "Print trifold brochures, executive B2B decks, and full-length product landing pages engineered for commercial clarity.",
+        openDocument: "Inspect piece",
+        pagesLabel: (count: number, isScroll?: boolean) =>
+          isScroll ? "Full scroll webpage" : count === 1 ? "1 plate" : `${count} plates`
+      },
+      part2: {
+        chapter: "Part 02",
+        title: "Product Ads",
+        subtitle: "Multi-format performance suites spanning Meta posts, vertical stories, widescreen banners, carousel sequences, and 15-second motion capsules.",
+        formatFilterAll: "All formats",
+        formatFilterPost: "Posts 1:1",
+        formatFilterStory: "Stories 9:16",
+        formatFilterBanner: "Banners 16:9",
+        formatFilterMotion: "Motion 15s",
+        honor600Title: "HONOR 600 — Launch Performance Suite",
+        honor600Subtitle: "Two key creative territories (Falcao Edition & Product Focus) adapted cleanly across 1:1 Feed, 9:16 Story, and 16:9 Display Banner formats.",
+        hm8lCarouselTitle: "HONOR Magic8 Lite — Meta Carousel Narrative",
+        hm8lCarouselSubtitle: "Four-slide sequential ad narrative built for swipe-through product discovery in both 1:1 Post and 9:16 Story aspect ratios.",
+        carouselPostBtn: "Post 1:1 (4 slides)",
+        carouselStoryBtn: "Story 9:16 (4 slides)",
+        hm8lStaticTitle: "HONOR Magic8 Lite — Key Visual Ad Sets",
+        hm8lStaticSubtitle: "High-impact static adaptations engineered for cross-channel paid media consistency.",
+        motionTitle: "HONOR Magic8 Lite — 15s Motion Ad Capsules",
+        motionSubtitle: "Short-form commercial video capsules highlighting battery endurance and water resistance across square, widescreen, and vertical placements.",
+        playCapsule: "Play 15s ad",
+        expandAd: "Inspect"
+      },
+      docModal: {
+        prev: "Previous",
+        next: "Next",
+        close: "Close",
+        client: "Client",
+        year: "Year",
+        type: "Deliverable",
+        specs: "Specifications",
+        sourceFile: "Source file",
+        openDrive: "Open in Drive",
+        scrollHint: "Scroll vertically to inspect the complete landing page layout · Click any section to zoom",
+        spreadHint: "Click any plate to inspect in fullscreen",
+        plateLabel: (idx: number, total: number) => `Plate ${String(idx).padStart(2, '0')} / ${String(total).padStart(2, '0')}`
+      },
+      motionModal: {
+        label: "Motion Product Ad",
+        close: "Close",
+        format: "Aspect Ratio",
+        duration: "Duration",
+        campaign: "Campaign",
+        openDrive: "Open original file",
+        prev: "Previous ad",
+        next: "Next ad"
+      }
     }
   },
   es: {
@@ -257,6 +331,7 @@ export const TRANSLATIONS = {
     },
     nav: {
       work: "Proyectos",
+      corporate: "Corporativo",
       reels: "Reels",
       about: "Sobre Mí",
       contact: "Contacto",
@@ -379,6 +454,79 @@ export const TRANSLATIONS = {
     },
     smartImage: {
       unavailable: "Imagen no disponible"
+    },
+    corporate: {
+      backToPortfolio: "Volver al portafolio",
+      kicker: "Portafolio Corporativo · Piezas de Venta & Product Ads",
+      headlineLead: "Documentos corporativos,",
+      headlineAccent: "material de venta y product ads.",
+      subtitle: "Archivo organizado de piezas comerciales, brochures impresos y digitales, páginas web de producto y campañas multi-formato de pauta desarrolladas para HONOR y LJ Corporate Solutions.",
+      driveLink: "Carpeta origen",
+      tabs: {
+        all: "Archivo completo",
+        docs: "01. Documentos corporativos y de venta",
+        ads: "02. Product Ads"
+      },
+      metrics: [
+        { value: "06", label: "Documentos y webs" },
+        { value: "20", label: "Piezas estáticas" },
+        { value: "06", label: "Cápsulas motion 15s" },
+        { value: "3 Formatos", label: "1:1 · 9:16 · 16:9" }
+      ],
+      part1: {
+        chapter: "Parte 01",
+        title: "Documentos corporativos y de venta",
+        subtitle: "Brochures trípticos de punto de venta, presentaciones comerciales B2B y páginas web de producto diseñadas con jerarquía editorial.",
+        openDocument: "Explorar pieza",
+        pagesLabel: (count: number, isScroll?: boolean) =>
+          isScroll ? "Web completa scrollable" : count === 1 ? "1 lámina" : `${count} láminas`
+      },
+      part2: {
+        chapter: "Parte 02",
+        title: "Product Ads",
+        subtitle: "Ecosistema de pauta digital en múltiples formatos: posts 1:1, historias 9:16, banners 16:9, carruseles secuenciales y cápsulas de video de 15 segundos.",
+        formatFilterAll: "Todos los formatos",
+        formatFilterPost: "Posts 1:1",
+        formatFilterStory: "Historias 9:16",
+        formatFilterBanner: "Banners 16:9",
+        formatFilterMotion: "Video 15s",
+        honor600Title: "HONOR 600 — Pauta de Lanzamiento",
+        honor600Subtitle: "Dos líneas creativas (Edición Falcao y Foco Producto) adaptadas con precisión a Post 1:1, Historia 9:16 y Banner Display 16:9.",
+        hm8lCarouselTitle: "HONOR Magic8 Lite — Carrusel Meta",
+        hm8lCarouselSubtitle: "Narrativa secuencial de cuatro láminas optimizada para descubrimiento de producto en formato Post 1:1 e Historia 9:16.",
+        carouselPostBtn: "Post 1:1 (4 láminas)",
+        carouselStoryBtn: "Historia 9:16 (4 láminas)",
+        hm8lStaticTitle: "HONOR Magic8 Lite — Series Estáticas",
+        hm8lStaticSubtitle: "Adaptaciones gráficas de alto impacto diseñadas para consistencia en pauta multicanal.",
+        motionTitle: "HONOR Magic8 Lite — Cápsulas Motion 15s",
+        motionSubtitle: "Cápsulas de video comercial enfocadas en batería y resistencia al agua en formatos cuadrado, horizontal y vertical.",
+        playCapsule: "Ver cápsula 15s",
+        expandAd: "Ampliar"
+      },
+      docModal: {
+        prev: "Anterior",
+        next: "Siguiente",
+        close: "Cerrar",
+        client: "Cliente",
+        year: "Año",
+        type: "Entregable",
+        specs: "Especificaciones",
+        sourceFile: "Archivo original",
+        openDrive: "Abrir en Drive",
+        scrollHint: "Desplázate verticalmente para explorar la página web completa · Haz clic en cualquier sección para ampliar",
+        spreadHint: "Haz clic en cualquier lámina para ver en pantalla completa",
+        plateLabel: (idx: number, total: number) => `Lámina ${String(idx).padStart(2, '0')} / ${String(total).padStart(2, '0')}`
+      },
+      motionModal: {
+        label: "Product Ad en Video",
+        close: "Cerrar",
+        format: "Formato",
+        duration: "Duración",
+        campaign: "Campaña",
+        openDrive: "Abrir archivo original",
+        prev: "Video anterior",
+        next: "Siguiente video"
+      }
     }
   }
 };
