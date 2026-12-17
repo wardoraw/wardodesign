@@ -186,9 +186,6 @@ export function CorporatePage({
     });
   };
 
-  const totalDocs = CORPORATE_DOCUMENTS.length;
-  const totalAds = ALL_STATIC_PRODUCT_ADS.length + MOTION_PRODUCT_ADS.length;
-
   const honor600Falcao = HONOR_600_ADS.slice(0, 3);
   const honor600Producto = HONOR_600_ADS.slice(3, 6);
   const hm8lSet02 = HM8L_STATIC_SETS.slice(0, 3);
@@ -283,27 +280,13 @@ export function CorporatePage({
           </div>
         </div>
 
-        {/* 4-Column Hairline Metrics Strip */}
-        <div className="mt-14 pt-8 border-t border-black/[0.08] grid grid-cols-2 md:grid-cols-4 gap-8">
-          {t.metrics.map((metric) => (
-            <div key={metric.label}>
-              <div className="font-display text-2xl md:text-3xl font-medium tracking-tight tabular-nums text-[#0e0e0e]">
-                {metric.value}
-              </div>
-              <div className="mt-1 font-mono text-[11px] uppercase tracking-[0.12em] text-neutral-500">
-                {metric.label}
-              </div>
-            </div>
-          ))}
-        </div>
-
         {/* Two-Part Division Tabs */}
-        <div className="mt-12 flex items-center gap-7 overflow-x-auto no-scrollbar border-b border-black/[0.08]">
+        <div className="mt-14 flex items-center gap-7 overflow-x-auto no-scrollbar border-b border-black/[0.08]">
           {(
             [
-              { id: 'all', label: t.tabs.all, count: totalDocs + totalAds },
-              { id: 'docs', label: t.tabs.docs, count: totalDocs },
-              { id: 'ads', label: t.tabs.ads, count: totalAds },
+              { id: 'all', label: t.tabs.all },
+              { id: 'docs', label: t.tabs.docs },
+              { id: 'ads', label: t.tabs.ads },
             ] as const
           ).map((tab) => {
             const active = sectionTab === tab.id;
@@ -318,9 +301,6 @@ export function CorporatePage({
                 }`}
               >
                 <span>{tab.label}</span>
-                <span className="font-mono text-[11px] tabular-nums text-neutral-400">
-                  {String(tab.count).padStart(2, '0')}
-                </span>
               </button>
             );
           })}
@@ -462,7 +442,7 @@ export function CorporatePage({
                     </p>
                   </div>
                   <span className="font-mono text-xs tabular-nums text-neutral-400 shrink-0">
-                    06 pieces · 2026
+                    2026
                   </span>
                 </div>
 
@@ -607,7 +587,7 @@ export function CorporatePage({
                     </p>
                   </div>
                   <span className="font-mono text-xs tabular-nums text-neutral-400 shrink-0">
-                    06 pieces · 2026
+                    2026
                   </span>
                 </div>
 
@@ -701,7 +681,7 @@ export function CorporatePage({
                   </p>
                 </div>
                 <span className="font-mono text-xs tabular-nums text-neutral-500 shrink-0">
-                  06 deliverables · 1:1 / 16:9 / 9:16
+                  1:1 · 16:9 · 9:16
                 </span>
               </div>
 

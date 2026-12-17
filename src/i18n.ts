@@ -262,12 +262,6 @@ export const TRANSLATIONS = {
         docs: "01. Corporate & Sales Documents",
         ads: "02. Product Ads"
       },
-      metrics: [
-        { value: "06", label: "Documents & webpages" },
-        { value: "20", label: "Static ad pieces" },
-        { value: "06", label: "15s motion capsules" },
-        { value: "3 Formats", label: "1:1 · 9:16 · 16:9" }
-      ],
       part1: {
         chapter: "Part 01",
         title: "Corporate & Sales Documents",
@@ -289,8 +283,8 @@ export const TRANSLATIONS = {
         honor600Subtitle: "Two key creative territories (Falcao Edition & Product Focus) adapted cleanly across 1:1 Feed, 9:16 Story, and 16:9 Display Banner formats.",
         hm8lCarouselTitle: "HONOR Magic8 Lite — Meta Carousel Narrative",
         hm8lCarouselSubtitle: "Four-slide sequential ad narrative built for swipe-through product discovery in both 1:1 Post and 9:16 Story aspect ratios.",
-        carouselPostBtn: "Post 1:1 (4 slides)",
-        carouselStoryBtn: "Story 9:16 (4 slides)",
+        carouselPostBtn: "Post 1:1",
+        carouselStoryBtn: "Story 9:16",
         hm8lStaticTitle: "HONOR Magic8 Lite — Key Visual Ad Sets",
         hm8lStaticSubtitle: "High-impact static adaptations engineered for cross-channel paid media consistency.",
         motionTitle: "HONOR Magic8 Lite — 15s Motion Ad Capsules",
@@ -467,12 +461,6 @@ export const TRANSLATIONS = {
         docs: "01. Documentos corporativos y de venta",
         ads: "02. Product Ads"
       },
-      metrics: [
-        { value: "06", label: "Documentos y webs" },
-        { value: "20", label: "Piezas estáticas" },
-        { value: "06", label: "Cápsulas motion 15s" },
-        { value: "3 Formatos", label: "1:1 · 9:16 · 16:9" }
-      ],
       part1: {
         chapter: "Parte 01",
         title: "Documentos corporativos y de venta",
@@ -494,8 +482,8 @@ export const TRANSLATIONS = {
         honor600Subtitle: "Dos líneas creativas (Edición Falcao y Foco Producto) adaptadas con precisión a Post 1:1, Historia 9:16 y Banner Display 16:9.",
         hm8lCarouselTitle: "HONOR Magic8 Lite — Carrusel Meta",
         hm8lCarouselSubtitle: "Narrativa secuencial de cuatro láminas optimizada para descubrimiento de producto en formato Post 1:1 e Historia 9:16.",
-        carouselPostBtn: "Post 1:1 (4 láminas)",
-        carouselStoryBtn: "Historia 9:16 (4 láminas)",
+        carouselPostBtn: "Post 1:1",
+        carouselStoryBtn: "Historia 9:16",
         hm8lStaticTitle: "HONOR Magic8 Lite — Series Estáticas",
         hm8lStaticSubtitle: "Adaptaciones gráficas de alto impacto diseñadas para consistencia en pauta multicanal.",
         motionTitle: "HONOR Magic8 Lite — Cápsulas Motion 15s",
